@@ -1,0 +1,46 @@
+google:
+  name: [{priority: 1, xpath: "//h1//text()"}]
+  address: [{priority: 1, xpath: "//*[contains(@aria-label,'Address')]//text()"}]
+  phone: [{priority: 1, xpath: "//*[contains(@aria-label,'Phone')]//text()"}]
+  website: [{priority: 1, xpath: "//a[contains(@href,'http')][1]"}]
+  hours: [{priority: 1, xpath: "//*[contains(.,'Hours')]/following::table[1]//text()"}]
+
+apple:
+  name: [{priority: 1, xpath: "//h1//text()"}]
+  address: [{priority: 1, xpath: "//*[contains(@data-test-action,'address')]//text()"}]
+  phone: [{priority: 1, xpath: "//a[contains(@href,'tel:')]//text()"}]
+  website: [{priority: 1, xpath: "//a[contains(@href,'http') and contains(@data-test-action,'website')][1]"}]
+  hours: [{priority: 1, xpath: "//*[contains(.,'Hours')]/following::*[1]//text()"}]
+
+bing:
+  name: [{priority: 1, xpath: "//h1//text()"}]
+  address: [{priority: 1, xpath: "//*[contains(@class,'address')]//text()"}]
+  phone: [{priority: 1, xpath: "//a[contains(@href,'tel:')]//text()"}]
+  website: [{priority: 1, xpath: "//a[contains(@href,'http') and contains(@class,'website')][1]"}]
+  hours: [{priority: 1, xpath: "//*[contains(.,'Hours')]/following::*[1]//text()"}]
+
+yahoo:
+  name: [{priority: 1, xpath: "//h1//text()"}]
+  address: [{priority: 1, xpath: "//*[contains(@class,'address')]//text()"}]
+  phone: [{priority: 1, xpath: "//a[contains(@href,'tel:')]//text()"}]
+  website: [{priority: 1, xpath: "//a[contains(@href,'http') and (contains(.,'Website') or contains(@aria-label,'Website'))][1]"}]
+  hours: [{priority: 1, xpath: "//*[contains(.,'Hours')]/following::*[1]//text()"}]
+
+yelp:
+  page_types:
+    - name: modern
+      detect: "//*[contains(@data-testid,'photoHeader')]"
+      fields:
+        name: [{priority: 1, xpath: "//h1[contains(@data-testid,'logo')]//text()"}, {priority: 2, xpath: "//h1//text()"}]
+        address: [{priority: 1, xpath: "//address//text()"}]
+        phone: [{priority: 1, xpath: "//p[a[contains(@href,'tel:')]]//a//text()"}, {priority: 2, xpath: "//a[contains(@href,'tel:')]//text()"}]
+        website: [{priority: 1, xpath: "//a[contains(@href,'biz_redir') and contains(.,'website')][1]"}, {priority: 2, xpath: "//a[contains(@href,'http')][contains(.,'website')][1]"}]
+        hours: [{priority: 1, xpath: "//*[contains(.,'Hours')]/following::*[1]//text()"}]
+    - name: legacy
+      detect: "//*[contains(@class,'biz-page')]"
+      fields:
+        name: [{priority: 1, xpath: "//h1//text()"}]
+        address: [{priority: 1, xpath: "//address//text()"}]
+        phone: [{priority: 1, xpath: "//span[contains(@class,'biz-phone')]//text()"}]
+        website: [{priority: 1, xpath: "//a[contains(@href,'biz_redir') or contains(.,'Website')][1]"}]
+        hours: [{priority: 1, xpath: "//*[contains(.,'Hours')]/following::*[1]//text()"}]
